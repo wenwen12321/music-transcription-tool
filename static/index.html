@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音樂分析工具 — 貼上 YouTube 連結，分析調性、和弦與鋼琴譜</title>
+<link rel="stylesheet" href="/style.css">
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+</head>
+<body>
+<main class="container">
+  <header>
+    <h1>🎵 音樂分析工具</h1>
+    <p class="sub">貼上 YouTube 連結，或上傳音檔，分析音樂類型、調性、速度、和弦進行與鋼琴譜。</p>
+    <p class="warn">請只分析你有權利使用的音樂。結果都是估計，鋼琴譜尤其只是參考。</p>
+  </header>
+
+  <section class="card">
+    <label for="url">YouTube 連結</label>
+    <div class="row">
+      <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+      <button id="analyzeBtn">分析</button>
+    </div>
+    <div class="divider">或</div>
+    <label for="file">上傳音檔（wav / mp3 / flac / ogg / m4a，50 MB 以內）</label>
+    <div class="row">
+      <input id="file" type="file" accept=".wav,.mp3,.flac,.ogg,.m4a,.aac">
+      <button id="uploadBtn">上傳並分析</button>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="progress" class="progress hidden"><div class="bar"></div></div>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="grid">
+      <div class="card stat"><h2>音樂類型（估計）</h2><p id="genre" class="big">—</p><p id="genreNote" class="note"></p></div>
+      <div class="card stat"><h2>調性</h2><p id="key" class="big">—</p><p id="keyNote" class="note"></p></div>
+      <div class="card stat"><h2>速度</h2><p id="bpm" class="big">—</p><p class="note">BPM（每分鐘拍數）</p></div>
+      <div class="card stat"><h2>長度</h2><p id="duration" class="big">—</p><p id="durationNote" class="note"></p></div>
+    </div>
+
+    <section class="card">
+      <h2>和弦進行</h2>
+      <div id="chords" class="chords"></div>
+      <p class="note">每格約 1 秒，相同和弦已合併。只辨識大 / 小 / 屬七 / 大七 / 小七 / sus4 / 減和弦。</p>
+    </section>
+
+    <section class="card">
+      <h2>鋼琴譜 <span id="pianoMethod" class="badge"></span></h2>
+      <p class="note" id="pianoNote"></p>
+      <div class="row">
+        <a id="midiLink" class="btn" href="#" download>下載 MIDI</a>
+        <span id="noteCount" class="note"></span>
+      </div>
+      <h3>五線譜（前 16 個主旋律音，需連網載入 VexFlow）</h3>
+      <div id="staff"></div>
+      <h3>鋼琴捲軸（全部音符）</h3>
+      <div id="pianoroll" class="pianoroll"></div>
+    </section>
+  </section>
+
+  <footer>
+    <p class="note">v1：調性 / BPM / 和弦為 chroma 分析推估；類型為啟發式估計；鋼琴轉譜預設為 chroma fallback（未裝 Basic Pitch 時），不是出版等級樂譜。YouTube 下載僅供分析你有權利使用的音樂，分析後即刪除音檔。</p>
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

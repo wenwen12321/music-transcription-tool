@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.mid
+*.midi
+/tmp/music-transcription-jobs/
+sample/
+.DS_Store

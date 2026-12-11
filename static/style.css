@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;background:#f6f4ef;color:#222;line-height:1.6}
+.container{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;margin:0}
+.sub{color:#555}
+.warn{background:#fff3cd;border:1px solid #e6c87a;padding:10px 12px;border-radius:8px;font-size:14px}
+.card{background:#fff;border:1px solid #e5e0d5;border-radius:12px;padding:16px 18px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.grid .card{margin-top:0}
+.big{font-size:26px;font-weight:700;margin:4px 0}
+.note{color:#666;font-size:13px;margin:4px 0}
+label{display:block;font-weight:600;margin:10px 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=url]{flex:1;min-width:220px;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button,.btn{padding:10px 18px;border:0;border-radius:8px;background:#222;color:#fff;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.5;cursor:wait}
+.divider{text-align:center;color:#999;margin:12px 0 4px}
+.status{margin:12px 0 0;font-weight:600}
+.progress{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin-top:10px}
+.progress .bar{height:100%;width:40%;background:#222;animation:slide 1.2s infinite linear}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.hidden{display:none}
+.chords{display:flex;flex-wrap:wrap;gap:6px}
+.chord{background:#222;color:#fff;border-radius:6px;padding:4px 10px;font-size:14px}
+.chord small{opacity:.7;font-weight:400}
+.badge{background:#eef;font-size:12px;border-radius:6px;padding:2px 8px;color:#335}
+.pianoroll{position:relative;height:220px;overflow-x:auto;background:#111;border-radius:8px;margin-top:8px}
+.pianoroll .note{position:absolute;background:#ffb703;border-radius:2px;opacity:.9}
+.pianoroll .gridline{position:absolute;top:0;bottom:0;width:1px;background:#ffffff14}
+#staff{overflow-x:auto;background:#fff}
+footer{margin-top:24px}
